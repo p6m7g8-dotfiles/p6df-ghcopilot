@@ -45,12 +45,16 @@ p6df::modules::ghcopilot::aliases::init() {
 #
 # Function: p6df::modules::ghcopilot::home::symlinks()
 #
-#  Environment:	 HOME P6_DFZ_SRC_P6M7G8_DOTFILES_DIR
+#  Environment:	 HOME
 #>
 ######################################################################
 p6df::modules::ghcopilot::home::symlinks() {
 
-  p6_file_symlink "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-ghcopilot/share/copilot" "$HOME/.copilot"
+  # ~/.copilot must be a real directory: the copilot CLI writes its
+  # tokens there and they must never end up inside a repo tree.  Link
+  # individual tracked config files from share/copilot into it, never
+  # the whole folder.  (none are tracked today)
+  p6_dir_mk "$HOME/.copilot"
 
   p6_return_void
 }
